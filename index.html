@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klima — Weather & Air Quality Instrument</title>
+  <meta name="description" content="Klima is a clean, ad-free native Android weather and air quality instrument. Made by Aayush." />
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(72, 92, 130, 0.28), rgba(0, 0, 0, 0) 60%);
+      --card: rgba(20, 20, 24, 0.78);
+      --border: rgba(255, 255, 255, 0.11);
+      --rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #9a9aa0;
+      --subtle: #6e6e75;
+      --btn-bg: #ffffff;
+      --btn-fg: #0b0b0e;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --emerald: #22c55e;
+    }
+    [data-theme="light"] {
+      --bg: #f3f4f6;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(148, 163, 184, 0.28), rgba(243, 244, 246, 0) 60%);
+      --card: rgba(255, 255, 255, 0.82);
+      --border: rgba(13, 13, 16, 0.09);
+      --rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --text: #0d0d10;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --btn-bg: #0d0d10;
+      --btn-fg: #ffffff;
+      --chip-bg: rgba(13, 13, 16, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      padding: 24px 18px 48px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .wrap { width: 100%; max-width: 520px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 26px;
+      padding: 26px 22px;
+      margin-bottom: 16px;
+    }
+    .hero { text-align: center; }
+    .icon-box {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 30% 20%, #242a37 0%, #12141b 55%, #07080c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+    .hero h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .hero .tagline { font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 360px; margin: 0 auto 18px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chip.live { color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .dl-btn:active { transform: scale(0.98); }
+    .dl-btn.disabled { opacity: 0.55; pointer-events: none; }
+    .sub-note { font-size: 12px; color: var(--subtle); margin-top: 12px; line-height: 1.45; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .notes {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .feat {
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .feat strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .feat span { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Klima</h1>
+        <p>Made by Aayush</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Light Mode</button>
+    </div>
+
+    <div class="card hero">
+      <div class="icon-box" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 108 108" fill="none">
+          <path d="M32 58 A22 22 0 0 1 76 58" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+          <line x1="22" y1="58" x2="86" y2="58" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+          <line x1="34" y1="68" x2="74" y2="68" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+          <line x1="44" y1="77" x2="64" y2="77" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+      </div>
+      <h2>Klima for Android</h2>
+      <p class="tagline">Precision weather, live AQI, sun &amp; moon cycles, and classic home screen widgets. Zero ads, zero tracking.</p>
+
+      <div class="meta-row">
+        <span class="chip live"><span class="dot"></span><span id="versionLabel">Checking latest release...</span></span>
+        <span class="chip" id="sizeLabel">APK</span>
+        <span class="chip">Android 8 – 16</span>
+      </div>
+
+      <a id="downloadBtn" class="dl-btn disabled" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span id="btnText">Fetching latest APK...</span>
+      </a>
+      <p class="sub-note" id="installNote">Signed release APK. Updates cleanly over previous versions without losing saved cities.</p>
+    </div>
+
+    <div class="card" id="changelogCard" style="display:none;">
+      <div class="section-title">What's New</div>
+      <div class="notes" id="releaseNotes"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Built For Daily Use</div>
+      <div class="grid">
+        <div class="feat">
+          <strong>Live Weather &amp; AQI</strong>
+          <span>Hourly curves, 7-day forecast, PM2.5, PM10, O3, NO2, SO2, and CO.</span>
+        </div>
+        <div class="feat">
+          <strong>Atmospheric Backdrop</strong>
+          <span>Subtle time-of-day and sky lighting with a 1-tap toggle.</span>
+        </div>
+        <div class="feat">
+          <strong>Classic Widgets</strong>
+          <span>Clean 4x2 and 2x2 widgets auto-synced to Light or Dark mode.</span>
+        </div>
+        <div class="feat">
+          <strong>100% Honest Data</strong>
+          <span>Powered by Open-Meteo with offline caching. Zero ads or bloat.</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>Klima &middot; Made by Aayush &middot; Weather data by Open-Meteo</footer>
+  </div>
+
+  <script>
+    const REPO = "TGbotMASTER/Klima-Download";
+    const toggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("klima-web-theme");
+    if (savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      toggle.textContent = "Dark Mode";
+    }
+    toggle.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("klima-web-theme", "dark");
+        toggle.textContent = "Light Mode";
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("klima-web-theme", "light");
+        toggle.textContent = "Dark Mode";
+      }
+    });
+
+    async function loadLatestRelease() {
+      const versionLabel = document.getElementById("versionLabel");
+      const sizeLabel = document.getElementById("sizeLabel");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const btnText = document.getElementById("btnText");
+      const changelogCard = document.getElementById("changelogCard");
+      const releaseNotes = document.getElementById("releaseNotes");
+
+      try {
+        const res = await fetch(`[invalid URL]`, {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("No release yet");
+        const data = await res.json();
+        const apk = (data.assets || []).find(a => [invalid URL] && a.name.toLowerCase().endsWith(".apk"));
+
+        versionLabel.textContent = data.tag_name || "Latest";
+        if (apk) {
+          const mb = (apk.size / (1024 * 1024)).toFixed(1);
+          sizeLabel.textContent = `${mb} MB APK`;
+          downloadBtn.href = apk.browser_download_url;
+          downloadBtn.classList.remove("disabled");
+          btnText.textContent = `Download Klima ${data.tag_name || ""}`.trim();
+        } else {
+          downloadBtn.href = data.html_url;
+          downloadBtn.classList.remove("disabled");
+          btnText.textContent = "Open Latest Release";
+        }
+
+        if (data.body && data.body.trim().length > 0) {
+          releaseNotes.textContent = data.body.trim();
+          changelogCard.style.display = "block";
+        }
+      } catch (e) {
+        versionLabel.textContent = "Preparing first release";
+        btnText.textContent = "First APK publishing soon";
+      }
+    }
+    loadLatestRelease();
+  </script>
+</body>
+</html>
