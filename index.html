@@ -235,7 +235,6 @@
   </div>
 
   <script>
-    const REPO = "TGbotMASTER/Klima-Download";
     const toggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("klima-web-theme");
     if (savedTheme === "light") {
@@ -264,28 +263,30 @@
       const releaseNotes = document.getElementById("releaseNotes");
 
       try {
-        const res = await fetch(`[invalid URL]`, {
+        const res = await fetch("https://api.github.com/repos/TGbotMASTER/Klima-Download/releases/latest", {
           headers: { "Accept": "application/vnd.github+json" }
         });
         if (!res.ok) throw new Error("No release yet");
         const data = await res.json();
-        const apk = (data.assets || []).find(a => [invalid URL] && a.name.toLowerCase().endsWith(".apk"));
+        const assets = data["assets"] || [];
+        const apk = assets.find(item => item["name"] && item["name"].toLowerCase().endsWith(".apk"));
 
-        versionLabel.textContent = data.tag_name || "Latest";
+        const tag = data["tag_name"] || "Latest";
+        versionLabel.textContent = tag;
         if (apk) {
-          const mb = (apk.size / (1024 * 1024)).toFixed(1);
-          sizeLabel.textContent = `${mb} MB APK`;
-          downloadBtn.href = apk.browser_download_url;
+          const mb = (apk["size"] / (1024 * 1024)).toFixed(1);
+          sizeLabel.textContent = mb + " MB APK";
+          downloadBtn.href = apk["browser_download_url"];
           downloadBtn.classList.remove("disabled");
-          btnText.textContent = `Download Klima ${data.tag_name || ""}`.trim();
+          btnText.textContent = "Download Klima " + tag;
         } else {
-          downloadBtn.href = data.html_url;
+          downloadBtn.href = data["html_url"];
           downloadBtn.classList.remove("disabled");
           btnText.textContent = "Open Latest Release";
         }
 
-        if (data.body && data.body.trim().length > 0) {
-          releaseNotes.textContent = data.body.trim();
+        if (data["body"] && data["body"].trim().length > 0) {
+          releaseNotes.textContent = data["body"].trim();
           changelogCard.style.display = "block";
         }
       } catch (e) {
