@@ -30,16 +30,6 @@
       ],
       "screenshots": [],
       "live": {
-        "versionName": "1.3.1",
-        "versionCode": 131,
-        "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/arkiv-v1.3.1/Arkiv-v1.3.1.apk",
-        "sizeMb": "56.9 MB",
-        "releasedAt": "2027-01-01",
-        "changelog": [
-          "feat(app): add in-app update checker and bump version to 1.3.1"
-        ]
-      },
-      "staging": {
         "versionName": "1.3.2",
         "versionCode": 132,
         "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/arkiv-v1.3.2/Arkiv-v1.3.2.apk",
@@ -49,7 +39,17 @@
           "feat: remove ambient backdrop feature and bump version to 1.3.2"
         ]
       },
-      "previous": null
+      "staging": null,
+      "previous": {
+        "versionName": "1.3.1",
+        "versionCode": 131,
+        "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/arkiv-v1.3.1/Arkiv-v1.3.1.apk",
+        "sizeMb": "56.9 MB",
+        "releasedAt": "2027-01-01",
+        "changelog": [
+          "feat(app): add in-app update checker and bump version to 1.3.1"
+        ]
+      }
     },
     "klima": {
       "id": "klima",
