@@ -1,0 +1,108 @@
+name: Manage App Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'Select app to update'
+        required: true
+        type: choice
+        options:
+          - arkiv
+          - klima
+          - wattmeter
+      action:
+        description: 'Release action (go_live publishes staging; rollback restores previous)'
+        required: true
+        type: choice
+        options:
+          - go_live
+          - rollback
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manage-app-release
+  cancel-in-progress: false
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply release action to apps.json
+        env:
+          TARGET_APP: ${{ github.event.inputs.app }}
+          RELEASE_ACTION: ${{ github.event.inputs.action }}
+        run: |
+          python3 - << 'PY'
+          import datetime, json, os, sys
+
+          app_id = os.environ["TARGET_APP"]
+          action = os.environ["RELEASE_ACTION"]
+          path = "apps.json"
+
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          apps = data.get("apps", {})
+          if app_id not in apps:
+              print(f"ERROR: App '{app_id}' not found in apps.json", file=sys.stderr)
+              sys.exit(1)
+
+          entry = apps[app_id]
+          today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+          if action == "go_live":
+              staging = entry.get("staging")
+              if not staging or not staging.get("apkUrl"):
+                  print(f"ERROR: No staged build with apkUrl found for '{app_id}'.", file=sys.stderr)
+                  sys.exit(1)
+              current_live = entry.get("live")
+              if current_live and current_live.get("apkUrl"):
+                  entry["previous"] = current_live
+              staging["releasedAt"] = today
+              entry["live"] = staging
+              entry["staging"] = None
+              print(f"Published {app_id} v{staging.get('versionName')} to live.")
+
+          elif action == "rollback":
+              previous = entry.get("previous")
+              if not previous or not previous.get("apkUrl"):
+                  print(f"ERROR: No previous release available to rollback for '{app_id}'.", file=sys.stderr)
+                  sys.exit(1)
+              current_live = entry.get("live")
+              entry["staging"] = current_live
+              entry["live"] = previous
+              entry["previous"] = None
+              print(f"Rolled back {app_id} to v{previous.get('versionName')}.")
+
+          else:
+              print(f"ERROR: Unsupported action '{action}'.", file=sys.stderr)
+              sys.exit(1)
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          PY
+
+      - name: Commit and push updated apps.json
+        env:
+          TARGET_APP: ${{ github.event.inputs.app }}
+          RELEASE_ACTION: ${{ github.event.inputs.action }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "release(${TARGET_APP}): ${RELEASE_ACTION} [skip ci]"
+          git pull --rebase origin main
+          git push origin main
