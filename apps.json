@@ -39,7 +39,16 @@
           "feat(app): add in-app update checker and bump version to 1.3.1"
         ]
       },
-      "staging": null,
+      "staging": {
+        "versionName": "1.3.2",
+        "versionCode": 132,
+        "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/arkiv-v1.3.2/Arkiv-v1.3.2.apk",
+        "sizeMb": "56.9 MB",
+        "releasedAt": "2027-01-01",
+        "changelog": [
+          "feat: remove ambient backdrop feature and bump version to 1.3.2"
+        ]
+      },
       "previous": null
     },
     "klima": {
