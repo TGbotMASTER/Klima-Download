@@ -2,7 +2,7 @@
   "studio": {
     "name": "Velt Studio",
     "author": "Aayush",
-    "tagline": "Offline-first, zero-ad Android utilities.",
+    "tagline": "Offline-first, zero-ad native Android utilities.",
     "repo": "TGbotMASTER/Klima-Download",
     "baseUrl": "https://tgbotmaster.github.io/Klima-Download/"
   },
@@ -14,7 +14,17 @@
       "category": "Productivity",
       "tagline": "Offline OCR screenshot search, privacy redaction, and biometric vault.",
       "badges": ["100% Offline", "No Ads", "Android 8+"],
+      "minAndroid": "Android 8.0+",
+      "buildType": "Universal APK",
       "iconKey": "arkiv",
+      "iconUrl": "",
+      "highlights": [
+        "Instant on-device ML Kit OCR indexing and matched-line search.",
+        "Tap-to-copy text on any screenshot and Privacy Share redaction.",
+        "Biometric Private Vault, Quick-Copy Bar, and Share-to-Arkiv import.",
+        "Smart auto-filters for Payments, OTP & Codes, Tickets, and Links."
+      ],
+      "screenshots": [],
       "live": {
         "versionName": "1.3.0",
         "versionCode": 130,
@@ -37,12 +47,22 @@
       "category": "Weather",
       "tagline": "Precision weather, live AQI breakdown, and celestial sky instrument.",
       "badges": ["No Ads", "No Trackers", "Android 8+"],
+      "minAndroid": "Android 8.0+",
+      "buildType": "Universal APK",
       "iconKey": "klima",
+      "iconUrl": "",
+      "highlights": [
+        "Keyless live weather with 7-day Line and List forecast toggle.",
+        "Full AQI breakdown (PM2.5, PM10, O3, NO2, SO2, CO) with health advisory.",
+        "Dynamic atmospheric backdrop, Day/Night sun-moon cycle, and offline moon phase.",
+        "Optional rain alerts, daily morning brief, and 4x2 / 2x2 home widgets."
+      ],
+      "screenshots": [],
       "live": {
-        "versionName": "1.1.0",
-        "versionCode": 110,
+        "versionName": "1.1.2",
+        "versionCode": 112,
         "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/latest",
-        "sizeMb": "APK",
+        "sizeMb": "48.2 MB",
         "releasedAt": "2026-12-30",
         "changelog": [
           "Live PM2.5, PM10, O3, NO2, SO2, and CO air quality advisory.",
@@ -60,12 +80,22 @@
       "category": "Utilities",
       "tagline": "100% offline live charging wattage, battery health, and charger tester.",
       "badges": ["100% Offline", "No Ads", "Android 8+"],
+      "minAndroid": "Android 8.0+",
+      "buildType": "Universal APK",
       "iconKey": "wattmeter",
+      "iconUrl": "",
+      "highlights": [
+        "Real-time charging wattage, voltage, current, and battery temperature.",
+        "Screen-off peak charger test mode for high-wattage adapters.",
+        "Dual-cell battery support and offline device PowerProfile catalog.",
+        "Classic 4x2 and 2x2 home widgets with zero internet permission."
+      ],
+      "screenshots": [],
       "live": {
         "versionName": "1.0.0",
         "versionCode": 100,
         "apkUrl": "",
-        "sizeMb": "APK",
+        "sizeMb": "12.4 MB",
         "releasedAt": "2026-12-28",
         "changelog": [
           "Real-time charging wattage, voltage, current, and temperature meter.",

@@ -1,450 +1,1300 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velt Studio — Standalone Android Utilities</title>
+  <title>Velt Studio — Made by Aayush</title>
+  <meta name="description" content="Velt Studio by Aayush — Arkiv, Klima, and Watt Meter for Android." />
   <style>
     :root {
       --bg: #000000;
-      --card: rgba(18, 19, 24, 0.78);
+      --bg-glow: radial-gradient(circle at 50% -12%, rgba(255, 255, 255, 0.085), rgba(0, 0, 0, 0) 58%);
+      --surface: rgba(18, 18, 22, 0.82);
+      --surface-elevated: rgba(24, 24, 29, 0.92);
+      --surface-hover: rgba(30, 30, 36, 0.94);
       --border: rgba(255, 255, 255, 0.10);
-      --sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 50%, transparent 100%);
-      --text-primary: #FFFFFF;
-      --text-secondary: #9A9AA0;
-      --text-muted: #6E6E75;
-      --emerald: #34C759;
-      --amber: #FF9F0A;
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      --text-primary: #F5F5F7;
+      --text-secondary: #9A9AA2;
+      --text-muted: #6E6E76;
+      --btn-primary-bg: #F5F5F7;
+      --btn-primary-text: #000000;
+      --btn-primary-hover: #FFFFFF;
+      --btn-secondary-bg: rgba(255, 255, 255, 0.07);
+      --btn-secondary-text: #E5E5EA;
+      --btn-secondary-hover: rgba(255, 255, 255, 0.13);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --accent-green: #22C55E;
+      --accent-amber: #EAB308;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html[data-theme="light"] {
+      --bg: #F3F4F6;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(17, 24, 39, 0.05), rgba(243, 244, 246, 0) 56%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-elevated: rgba(255, 255, 255, 0.96);
+      --surface-hover: rgba(255, 255, 255, 1);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --btn-primary-bg: #111827;
+      --btn-primary-text: #FFFFFF;
+      --btn-primary-hover: #000000;
+      --btn-secondary-bg: rgba(17, 24, 39, 0.06);
+      --btn-secondary-text: #1F2937;
+      --btn-secondary-hover: rgba(17, 24, 39, 0.11);
+      --pill-bg: rgba(17, 24, 39, 0.05);
+      --accent-green: #16A34A;
+      --accent-amber: #CA8A04;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      background-color: var(--bg);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 40px 20px 60px;
-    }
-
-    .shell { width: 100%; max-width: 580px; }
-
-    .hub-header {
-      margin-bottom: 40px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-id { display: flex; align-items: center; gap: 14px; }
-
-    .logo-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 20px;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
       color: var(--text-primary);
-    }
-
-    .brand-name h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-    .brand-name p { font-size: 12px; color: var(--text-secondary); }
-
-    .hub-tagline {
-      font-size: 13.5px;
-      color: var(--text-secondary);
+      font-family: var(--font-sans);
       line-height: 1.5;
-      margin-top: 6px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
     }
 
-    .section-title {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .view-switch {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-    }
-
-    .view-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .view-btn.active { background: var(--text-primary); color: var(--bg); }
-
-    .app-list { display: flex; flex-direction: column; gap: 18px; }
-
-    .app-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.2s ease;
-    }
-
-    .app-card:hover { border-color: rgba(255, 255, 255, 0.22); }
-    .app-card.expanded { border-color: rgba(255, 255, 255, 0.35); }
-
-    .app-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--sheen);
-      pointer-events: none;
-    }
-
-    .app-header {
+    /* Top Bar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 20px;
     }
 
-    .app-title-group { display: flex; align-items: center; gap: 14px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+    }
 
-    .app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-primary);
       flex-shrink: 0;
     }
 
-    .app-identity h2 {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .app-tag {
-      font-family: monospace;
+    .brand-sub {
       font-size: 12px;
       color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-      padding: 4px 10px;
-      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-    }
-
-    .app-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* Full Drawer Content */
-    .expand-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-      opacity: 0;
-    }
-
-    .app-card.expanded .expand-content {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .drawer-body {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .specs-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 12px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      margin-top: 18px;
-    }
-
-    .spec-cell { display: flex; flex-direction: column; gap: 3px; }
-    .spec-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
-    .spec-val { font-size: 12px; font-weight: 500; color: var(--text-primary); }
-
-    .preview-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .preview-box {
-      aspect-ratio: 9/16;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: var(--text-muted);
-      font-size: 10px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .app-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .status-dot.live { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .status-dot.pending { background: var(--amber); }
-
-    .btn {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--specular);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 38px;
-      padding: 0 18px;
-      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Back Pill */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--specular);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s ease;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* App Cards Stack */
+    .apps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: border-color 0.2s ease, transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .app-card.clickable {
       cursor: pointer;
     }
 
-    .btn-primary { background: var(--text-primary); color: var(--bg); }
-    .btn-secondary { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); border: 1px solid var(--border); }
-    .btn:active { transform: scale(0.97); }
+    .app-card.clickable:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
 
-    footer {
-      margin-top: 56px;
-      padding-top: 24px;
+    .app-card.clickable:active {
+      transform: scale(0.99);
+    }
+
+    .app-card.detail-card {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      padding: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .app-icon {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    html[data-theme="light"] .app-icon {
+      background: linear-gradient(180deg, #FFFFFF, #F3F4F6);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .icon-accent-dot {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .icon-accent-dot.green { background: var(--accent-green); }
+    .icon-accent-dot.amber { background: var(--accent-amber); }
+
+    .card-head-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .title-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .app-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .version-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .card-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .app-card.clickable:hover .card-arrow {
+      color: var(--text-primary);
+      transform: translateX(3px);
+    }
+
+    .app-tagline {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      display: inline-block;
+    }
+
+    .status-dot.amber {
+      background: var(--accent-amber);
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .view-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Specs Grid inside Detail View */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .spec-box {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .spec-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Detail Sections */
+    .detail-block {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-block-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* App Preview Strip */
+    .shots-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .shots-strip::-webkit-scrollbar { display: none; }
+
+    .shot-img {
+      height: 230px;
+      width: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .shot-mockup {
+      width: 156px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: #09090B;
+      box-shadow: var(--specular);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-mockup svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .shot-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: #A1A1AA;
+      text-align: center;
+      padding: 7px 8px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: #0E0E12;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    /* Actions */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary.pending {
+      background: var(--btn-secondary-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-secondary-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Install Guide */
+    .guide-card {
+      margin-top: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .guide-toggle {
+      width: 100%;
+      padding: 16px 18px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .guide-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-secondary);
+    }
+
+    .guide-card.open .guide-chevron {
+      transform: rotate(180deg);
+    }
+
+    .guide-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-card.open .guide-body {
+      display: block;
+    }
+
+    .guide-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .guide-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 30px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    .footer-links a {
+    .footer a {
       color: var(--text-secondary);
       text-decoration: none;
-      margin-left: 16px;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular), var(--shadow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 50;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 16px 14px 48px;
+      }
+      .app-card {
+        padding: 18px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="hub-header">
-      <div class="brand-id">
-        <div class="logo-mark">V</div>
-        <div class="brand-name">
-          <h1>Velt Studio</h1>
-          <p>Made by Aayush</p>
+  <div class="container">
+    <header class="topbar">
+      <button type="button" class="brand" id="brand-home" aria-label="Velt Studio Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5l8 14 8-14" />
+            <path d="M9 5l3 5.5L15 5" />
+          </svg>
         </div>
-      </div>
-      <p class="hub-tagline">Offline-first, zero-ad native Android utilities.</p>
+        <div>
+          <div class="brand-title" id="studio-name">Velt Studio</div>
+          <div class="brand-sub" id="studio-author">Made by Aayush</div>
+        </div>
+      </button>
+
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
     </header>
 
-    <div class="section-header">
-      <span class="section-title" id="listTitle">All Releases (3)</span>
-      <div class="view-switch">
-        <button class="view-btn active" onclick="switchTab('all'); event.stopPropagation();">All</button>
-        <button class="view-btn" onclick="switchTab('live'); event.stopPropagation();">Live</button>
-        <button class="view-btn" onclick="switchTab('pending'); event.stopPropagation();">Pending</button>
-      </div>
-    </div>
+    <main id="apps-root"></main>
 
-    <div class="app-list" id="appList"></div>
-
-    <footer>
-      <span>Velt Studio &middot; Made by Aayush</span>
-      <div class="footer-links">
-        <a href="https://github.com/TGbotMASTER">GitHub</a>
+    <section class="guide-card" id="install-guide">
+      <button type="button" class="guide-toggle" id="guide-toggle" aria-expanded="false">
+        <span>How to install or update an APK</span>
+        <svg class="guide-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="guide-body">
+        <ol class="guide-steps">
+          <li><span class="step-num">1</span><span>Open any app card and tap <strong>Download APK</strong> to save the signed release file.</span></li>
+          <li><span class="step-num">2</span><span>Open the file. If prompted once, enable <strong>Install unknown apps</strong> for your browser.</span></li>
+          <li><span class="step-num">3</span><span>Tap <strong>Install</strong> or <strong>Update</strong>. Updating keeps all your saved offline data intact.</span></li>
+        </ol>
       </div>
+    </section>
+
+    <footer class="footer">
+      <span id="footer-copy">Velt Studio · Made by Aayush</span>
+      <a id="footer-repo" href="https://github.com/TGbotMASTER/Klima-Download/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
     </footer>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const registry = {
-      "klima": {
-        name: "Klima",
-        tag: "v1.1.2",
-        status: "live",
-        desc: "Precision weather, live AQI breakdown, UV index, and celestial sky instrument.",
-        dlUrl: "#",
-        updatedAt: "2027-01-01",
-        pkg: "com.klima.app",
-        size: "48.2 MB",
-        arch: "Universal APK",
-        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+    const FALLBACK_DATA = {
+      studio: {
+        name: "Velt Studio",
+        author: "Aayush",
+        repo: "TGbotMASTER/Klima-Download",
+        baseUrl: "https://tgbotmaster.github.io/Klima-Download/"
       },
-      "arkiv": {
-        name: "Arkiv",
-        tag: "v1.3.0",
-        status: "pending",
-        desc: "Offline OCR screenshot search, privacy redaction, and local biometric vault.",
-        dlUrl: "#",
-        updatedAt: "2027-01-01",
-        pkg: "com.arkiv.app",
-        size: "56.7 MB",
-        arch: "Universal APK",
-        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/></svg>`
-      },
-      "wattmeter": {
-        name: "Watt Meter",
-        tag: "v1.0.0",
-        status: "pending",
-        desc: "100% offline live charging wattage, battery health, and charger tester.",
-        dlUrl: "#",
-        updatedAt: "2026-12-28",
-        pkg: "com.wattmeter.app",
-        size: "12.4 MB",
-        arch: "Universal APK",
-        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+      apps: {
+        arkiv: {
+          id: "arkiv",
+          name: "Arkiv",
+          packageName: "com.arkiv.app",
+          category: "Productivity",
+          tagline: "Offline OCR screenshot search, privacy redaction, and biometric vault.",
+          badges: ["100% Offline", "No Ads", "Android 8+"],
+          minAndroid: "Android 8.0+",
+          buildType: "Universal APK",
+          iconKey: "arkiv",
+          iconUrl: "",
+          highlights: [
+            "Instant on-device ML Kit OCR indexing and matched-line search.",
+            "Tap-to-copy text on any screenshot and Privacy Share redaction.",
+            "Biometric Private Vault, Quick-Copy Bar, and Share-to-Arkiv import.",
+            "Smart auto-filters for Payments, OTP & Codes, Tickets, and Links."
+          ],
+          screenshots: [],
+          live: {
+            versionName: "1.3.0",
+            versionCode: 130,
+            apkUrl: "",
+            sizeMb: "56.7 MB",
+            releasedAt: "2027-01-01",
+            changelog: [
+              "Share any image directly into Arkiv with automatic duplicate detection.",
+              "Quick-Copy Bar for pinned screenshots and Capture Assistant silent alerts.",
+              "Tightened Payments, OTP, Tickets, and Links auto-filters."
+            ]
+          },
+          staging: null,
+          previous: null
+        },
+        klima: {
+          id: "klima",
+          name: "Klima",
+          packageName: "com.klima.app",
+          category: "Weather",
+          tagline: "Precision weather, live AQI breakdown, and celestial sky instrument.",
+          badges: ["No Ads", "No Trackers", "Android 8+"],
+          minAndroid: "Android 8.0+",
+          buildType: "Universal APK",
+          iconKey: "klima",
+          iconUrl: "",
+          highlights: [
+            "Keyless live weather with 7-day Line and List forecast toggle.",
+            "Full AQI breakdown (PM2.5, PM10, O3, NO2, SO2, CO) with health advisory.",
+            "Dynamic atmospheric backdrop, Day/Night sun-moon cycle, and offline moon phase.",
+            "Optional rain alerts, daily morning brief, and 4x2 / 2x2 home widgets."
+          ],
+          screenshots: [],
+          live: {
+            versionName: "1.1.2",
+            versionCode: 112,
+            apkUrl: "https://github.com/TGbotMASTER/Klima-Download/releases/latest",
+            sizeMb: "48.2 MB",
+            releasedAt: "2026-12-30",
+            changelog: [
+              "Live PM2.5, PM10, O3, NO2, SO2, and CO air quality advisory.",
+              "Full-width Day/Night sun-moon cycle and offline moon phase card.",
+              "Optional rain alerts, morning brief, and 4x2 / 2x2 home widgets."
+            ]
+          },
+          staging: null,
+          previous: null
+        },
+        wattmeter: {
+          id: "wattmeter",
+          name: "Watt Meter",
+          packageName: "com.wattmeter.app",
+          category: "Utilities",
+          tagline: "100% offline live charging wattage, battery health, and charger tester.",
+          badges: ["100% Offline", "No Ads", "Android 8+"],
+          minAndroid: "Android 8.0+",
+          buildType: "Universal APK",
+          iconKey: "wattmeter",
+          iconUrl: "",
+          highlights: [
+            "Real-time charging wattage, voltage, current, and battery temperature.",
+            "Screen-off peak charger test mode for high-wattage adapters.",
+            "Dual-cell battery support and offline device PowerProfile catalog.",
+            "Classic 4x2 and 2x2 home widgets with zero internet permission."
+          ],
+          screenshots: [],
+          live: {
+            versionName: "1.0.0",
+            versionCode: 100,
+            apkUrl: "",
+            sizeMb: "12.4 MB",
+            releasedAt: "2026-12-28",
+            changelog: [
+              "Real-time charging wattage, voltage, current, and temperature meter.",
+              "Screen-off peak charger test mode and dual-cell battery support.",
+              "Classic 4x2 and 2x2 home screen widgets with zero internet permission."
+            ]
+          },
+          staging: null,
+          previous: null
+        }
       }
     };
 
-    let filterMode = 'all';
+    const APP_ICONS = {
+      arkiv: {
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 10h8M8 14h5"/></svg>',
+        dot: "green"
+      },
+      klima: {
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+        dot: "amber"
+      },
+      wattmeter: {
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        dot: "green"
+      },
+      default: {
+        svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg>',
+        dot: ""
+      }
+    };
 
-    function switchTab(mode) {
-      filterMode = mode;
-      document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      render();
+    const APP_PREVIEWS = {
+      arkiv: [
+        {
+          caption: "Instant OCR Search",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><rect x="14" y="18" width="152" height="28" rx="14" fill="#141418" stroke="rgba(255,255,255,0.14)"/><circle cx="30" cy="32" r="4.5" fill="none" stroke="#9A9AA2" stroke-width="1.5"/><line x1="33.5" y1="35.5" x2="36" y2="38" stroke="#9A9AA2" stroke-width="1.5"/><text x="44" y="36" fill="#F5F5F7" font-size="9" font-family="sans-serif">UPI receipt</text><rect x="14" y="56" width="46" height="18" rx="9" fill="#F5F5F7"/><text x="23" y="68" fill="#000" font-size="7.5" font-weight="700" font-family="sans-serif">Payments</text><rect x="65" y="56" width="34" height="18" rx="9" fill="#141418" stroke="rgba(255,255,255,0.1)"/><text x="74" y="68" fill="#9A9AA2" font-size="7.5" font-family="sans-serif">OTP</text><rect x="104" y="56" width="44" height="18" rx="9" fill="#141418" stroke="rgba(255,255,255,0.1)"/><text x="113" y="68" fill="#9A9AA2" font-size="7.5" font-family="sans-serif">Tickets</text><rect x="14" y="86" width="152" height="72" rx="14" fill="#121216" stroke="rgba(255,255,255,0.12)"/><rect x="24" y="96" width="36" height="52" rx="8" fill="#1D1D24"/><rect x="68" y="100" width="84" height="8" rx="4" fill="#F5F5F7" opacity="0.9"/><rect x="68" y="114" width="62" height="12" rx="4" fill="rgba(34,197,94,0.18)" stroke="rgba(34,197,94,0.5)"/><text x="74" y="123" fill="#22C55E" font-size="7.5" font-family="monospace">PAID · MATCH</text><rect x="68" y="133" width="70" height="6" rx="3" fill="#3F3F46"/><rect x="14" y="168" width="152" height="60" rx="14" fill="#121216" stroke="rgba(255,255,255,0.08)"/><rect x="24" y="178" width="36" height="40" rx="8" fill="#1D1D24"/><rect x="68" y="182" width="78" height="7" rx="3.5" fill="#A1A1AA"/><rect x="68" y="196" width="56" height="6" rx="3" fill="#3F3F46"/><rect x="34" y="236" width="112" height="16" rx="8" fill="#18181D" stroke="rgba(255,255,255,0.14)"/></svg>'
+        },
+        {
+          caption: "Privacy Redaction",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><text x="16" y="28" fill="#F5F5F7" font-size="10" font-weight="700" font-family="sans-serif">Privacy Share</text><rect x="16" y="42" width="148" height="156" rx="16" fill="#121216" stroke="rgba(255,255,255,0.12)"/><rect x="30" y="60" width="84" height="8" rx="4" fill="#E5E5EA"/><rect x="30" y="78" width="120" height="16" rx="5" fill="#000" stroke="#22C55E" stroke-dasharray="3 2"/><text x="42" y="89" fill="#22C55E" font-size="7.5" font-family="monospace">REDACTED LINE</text><rect x="30" y="104" width="106" height="7" rx="3.5" fill="#71717A"/><rect x="30" y="120" width="96" height="16" rx="5" fill="#000" stroke="#22C55E" stroke-dasharray="3 2"/><text x="42" y="131" fill="#22C55E" font-size="7.5" font-family="monospace">PHONE HIDDEN</text><rect x="30" y="148" width="118" height="7" rx="3.5" fill="#52525B"/><rect x="30" y="162" width="76" height="7" rx="3.5" fill="#3F3F46"/><rect x="16" y="212" width="148" height="32" rx="12" fill="#F5F5F7"/><text x="53" y="232" fill="#000" font-size="9.5" font-weight="700" font-family="sans-serif">Share Clean Copy</text></svg>'
+        },
+        {
+          caption: "Biometric Vault",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><rect x="16" y="26" width="148" height="132" rx="18" fill="#121216" stroke="rgba(255,255,255,0.12)"/><circle cx="90" cy="76" r="24" fill="#1A1A20" stroke="rgba(255,255,255,0.18)"/><rect x="81" y="73" width="18" height="13" rx="3" fill="none" stroke="#F5F5F7" stroke-width="1.8"/><path d="M85 73v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#F5F5F7" stroke-width="1.8"/><text x="52" y="122" fill="#F5F5F7" font-size="10" font-weight="700" font-family="sans-serif">Private Vault</text><text x="42" y="138" fill="#8E8E93" font-size="7.5" font-family="sans-serif">100% On-Device Lock</text><rect x="16" y="172" width="148" height="34" rx="12" fill="#121216" stroke="rgba(255,255,255,0.1)"/><circle cx="32" cy="189" r="4" fill="#22C55E"/><text x="44" y="192" fill="#E5E5EA" font-size="8.5" font-family="sans-serif">Quick-Copy Bar Ready</text><rect x="16" y="216" width="148" height="28" rx="12" fill="#F5F5F7"/><text x="72" y="234" fill="#000" font-size="9" font-weight="700" font-family="sans-serif">Unlock</text></svg>'
+        }
+      ],
+      klima: [
+        {
+          caption: "Weather & Sun Arc",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><text x="18" y="28" fill="#9A9AA2" font-size="8.5" font-family="sans-serif">JAIPUR · LIVE</text><text x="18" y="70" fill="#F5F5F7" font-size="38" font-weight="700" font-family="sans-serif">26°</text><text x="90" y="64" fill="#EAB308" font-size="9" font-weight="600" font-family="sans-serif">Clear Sky</text><rect x="16" y="88" width="148" height="72" rx="16" fill="#121216" stroke="rgba(255,255,255,0.12)"/><path d="M28 142 Q90 96 152 142" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M28 142 Q64 114 96 118" fill="none" stroke="#EAB308" stroke-width="2"/><circle cx="96" cy="118" r="5" fill="#EAB308"/><text x="28" y="152" fill="#6E6E76" font-size="7" font-family="monospace">07:12</text><text x="132" y="152" fill="#6E6E76" font-size="7" font-family="monospace">17:48</text><rect x="16" y="172" width="148" height="68" rx="16" fill="#121216" stroke="rgba(255,255,255,0.1)"/><text x="26" y="188" fill="#8E8E93" font-size="7.5" font-weight="700" font-family="sans-serif">7-DAY FORECAST</text><polyline points="26,222 50,214 74,218 98,205 122,208 152,198" fill="none" stroke="#F5F5F7" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          caption: "Live AQI Instrument",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><text x="16" y="28" fill="#F5F5F7" font-size="10" font-weight="700" font-family="sans-serif">Air Quality</text><rect x="16" y="42" width="148" height="82" rx="16" fill="#121216" stroke="rgba(255,255,255,0.12)"/><text x="28" y="84" fill="#F5F5F7" font-size="30" font-weight="700" font-family="monospace">78</text><rect x="84" y="64" width="66" height="18" rx="9" fill="rgba(234,179,8,0.16)" stroke="rgba(234,179,8,0.45)"/><text x="96" y="76" fill="#EAB308" font-size="8" font-weight="700" font-family="sans-serif">Moderate</text><rect x="28" y="102" width="124" height="6" rx="3" fill="#232329"/><rect x="28" y="102" width="52" height="6" rx="3" fill="#EAB308"/><rect x="16" y="136" width="70" height="48" rx="14" fill="#121216" stroke="rgba(255,255,255,0.1)"/><text x="26" y="153" fill="#6E6E76" font-size="7.5" font-family="monospace">PM2.5</text><text x="26" y="173" fill="#F5F5F7" font-size="14" font-weight="700" font-family="monospace">24.8</text><rect x="94" y="136" width="70" height="48" rx="14" fill="#121216" stroke="rgba(255,255,255,0.1)"/><text x="104" y="153" fill="#6E6E76" font-size="7.5" font-family="monospace">PM10</text><text x="104" y="173" fill="#F5F5F7" font-size="14" font-weight="700" font-family="monospace">49.2</text><rect x="16" y="194" width="148" height="46" rx="14" fill="#121216" stroke="rgba(255,255,255,0.08)"/><text x="26" y="213" fill="#9A9AA2" font-size="7.5" font-family="monospace">O3 · NO2 · SO2 · CO</text><text x="26" y="229" fill="#22C55E" font-size="8" font-family="sans-serif">Safe for outdoor activity</text></svg>'
+        }
+      ],
+      wattmeter: [
+        {
+          caption: "Live Wattage Meter",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><text x="16" y="28" fill="#22C55E" font-size="8" font-weight="700" font-family="monospace">● FAST CHARGING</text><circle cx="90" cy="108" r="54" fill="none" stroke="#1E1E24" stroke-width="8"/><path d="M44 136 A54 54 0 1 1 136 136" fill="none" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/><text x="54" y="114" fill="#F5F5F7" font-size="24" font-weight="700" font-family="monospace">67.4</text><text x="76" y="132" fill="#9A9AA2" font-size="9" font-family="monospace">WATTS</text><rect x="16" y="176" width="70" height="58" rx="14" fill="#121216" stroke="rgba(255,255,255,0.1)"/><text x="26" y="195" fill="#6E6E76" font-size="7.5" font-family="monospace">VOLTAGE</text><text x="26" y="219" fill="#F5F5F7" font-size="14" font-weight="700" font-family="monospace">11.2 V</text><rect x="94" y="176" width="70" height="58" rx="14" fill="#121216" stroke="rgba(255,255,255,0.1)"/><text x="104" y="195" fill="#6E6E76" font-size="7.5" font-family="monospace">TEMP</text><text x="104" y="219" fill="#F5F5F7" font-size="14" font-weight="700" font-family="monospace">34.5°C</text></svg>'
+        },
+        {
+          caption: "Charger Peak Lab",
+          svg: '<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="260" fill="#050507"/><text x="16" y="28" fill="#F5F5F7" font-size="10" font-weight="700" font-family="sans-serif">Peak Charger Lab</text><rect x="16" y="42" width="148" height="104" rx="16" fill="#121216" stroke="rgba(255,255,255,0.12)"/><polyline points="26,128 46,118 66,86 88,68 112,72 134,82 154,94" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/><circle cx="88" cy="68" r="4" fill="#22C55E"/><text x="96" y="66" fill="#F5F5F7" font-size="8" font-family="monospace">PEAK 84W</text><rect x="16" y="158" width="148" height="40" rx="12" fill="#121216" stroke="rgba(255,255,255,0.1)"/><text x="26" y="175" fill="#6E6E76" font-size="7.5" font-family="monospace">DUAL-CELL ENGINE</text><text x="26" y="190" fill="#E5E5EA" font-size="9" font-family="sans-serif">Screen-Off Peak Test Ready</text><rect x="16" y="208" width="148" height="32" rx="12" fill="#F5F5F7"/><text x="52" y="228" fill="#000" font-size="9" font-weight="700" font-family="sans-serif">Start Peak Test</text></svg>'
+        }
+      ]
+    };
+
+    const state = {
+      data: FALLBACK_DATA,
+      selectedAppId: null,
+      savedScrollY: 0
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function toggleCard(el, e) {
-      if (e.target.closest('.actions')) return;
-      el.classList.toggle('expanded');
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function render() {
-      const list = document.getElementById('appList');
-      const title = document.getElementById('listTitle');
-      list.innerHTML = '';
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const icon = document.getElementById("theme-icon");
+      if (theme === "light") {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      }
+      try {
+        localStorage.setItem("velt_theme", theme);
+      } catch (e) {}
+    }
 
-      let items = Object.entries(registry).filter(([key, app]) => {
-        if (filterMode === 'live') return app.status === 'live';
-        if (filterMode === 'pending') return app.status === 'pending';
-        return true;
-      });
+    function initTheme() {
+      let saved = "dark";
+      try {
+        const stored = localStorage.getItem("velt_theme");
+        if (stored === "light" || stored === "dark") saved = stored;
+      } catch (e) {}
+      applyTheme(saved);
+    }
 
-      title.textContent = `${filterMode.charAt(0).toUpperCase() + filterMode.slice(1)} Releases (${items.length})`;
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
 
-      items.forEach(([key, app]) => {
-        const card = document.createElement('div');
-        card.className = 'app-card';
-        card.onclick = (e) => toggleCard(card, e);
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Copy failed");
+      }
+      document.body.removeChild(ta);
+    }
 
-        card.innerHTML = `
-          <div class="app-header">
-            <div class="app-title-group">
-              <div class="app-icon">${app.icon}</div>
-              <div class="app-identity">
-                <h2>${app.name}</h2>
+    function renderIcon(app) {
+      if (app.iconUrl && app.iconUrl.trim()) {
+        return `<div class="app-icon"><img src="${escapeHtml(app.iconUrl)}" alt="${escapeHtml(app.name)} icon" /></div>`;
+      }
+      const def = APP_ICONS[app.iconKey] || APP_ICONS.default;
+      const dot = def.dot ? `<span class="icon-accent-dot ${def.dot}" aria-hidden="true"></span>` : "";
+      return `<div class="app-icon" aria-hidden="true">${def.svg}${dot}</div>`;
+    }
+
+    function buildCompactCard(app) {
+      const live = app.live || {};
+      const hasApk = Boolean(live.apkUrl && live.apkUrl.trim());
+      const versionLabel = live.versionName ? `v${escapeHtml(live.versionName)}` : "v1.0";
+      const sizeLabel = live.sizeMb ? escapeHtml(live.sizeMb) : "APK";
+      const badgesHtml = (app.badges || [])
+        .map((b) => `<span class="badge">${escapeHtml(b)}</span>`)
+        .join("");
+
+      const statusHtml = hasApk
+        ? `<span class="status-line"><span class="status-dot"></span><span>Live Release · ${sizeLabel}</span></span>`
+        : `<span class="status-line"><span class="status-dot amber"></span><span>Release Pending · ${sizeLabel}</span></span>`;
+
+      return `
+        <article class="app-card clickable" data-open-app="${escapeHtml(app.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(app.name)} details">
+          <div class="card-header">
+            ${renderIcon(app)}
+            <div class="card-head-text">
+              <div class="card-title-row">
+                <div class="title-left">
+                  <h2 class="app-name">${escapeHtml(app.name)}</h2>
+                  <span class="version-chip">${versionLabel}</span>
+                </div>
+                <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </div>
+              <p class="app-tagline">${escapeHtml(app.tagline)}</p>
             </div>
-            <span class="app-tag">${app.tag}</span>
           </div>
-          <p class="app-desc">${app.desc}</p>
-          
-          <div class="expand-content">
-            <div class="drawer-body">
-              <div class="specs-strip">
-                <div class="spec-cell">
-                  <span class="spec-label">Package</span>
-                  <span class="spec-val">${app.pkg}</span>
-                </div>
-                <div class="spec-cell">
-                  <span class="spec-label">File Size</span>
-                  <span class="spec-val">${app.size}</span>
-                </div>
-                <div class="spec-cell">
-                  <span class="spec-label">Build</span>
-                  <span class="spec-val">${app.arch}</span>
-                </div>
-              </div>
 
-              <div class="preview-strip">
-                <div class="preview-box">
-                  <span>UI 01</span>
-                </div>
-                <div class="preview-box">
-                  <span>UI 02</span>
-                </div>
-                <div class="preview-box">
-                  <span>UI 03</span>
-                </div>
-              </div>
+          <div class="meta-row">
+            ${badgesHtml}
+          </div>
 
-              <div class="app-row">
-                <span class="status-badge">
-                  <span class="status-dot ${app.status}"></span>
-                  ${app.status === 'live' ? 'Live Release' : 'Staging Pending'}
-                </span>
-                <div class="actions">
-                  <a href="${app.dlUrl}" class="btn ${app.status === 'live' ? 'btn-primary' : 'btn-secondary'}" onclick="event.stopPropagation()">Download APK</a>
-                </div>
-              </div>
+          <div class="card-footer-row">
+            ${statusHtml}
+            <span class="view-hint">Details</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildPreviewsHtml(app) {
+      if (app.screenshots && app.screenshots.length) {
+        return `
+          <div class="detail-block">
+            <div class="detail-block-title">Preview</div>
+            <div class="shots-strip">
+              ${app.screenshots.map((src, i) => `<img class="shot-img" src="${escapeHtml(src)}" alt="${escapeHtml(app.name)} screenshot ${i + 1}" />`).join("")}
             </div>
           </div>
         `;
-        list.appendChild(card);
-      });
+      }
+      const mocks = APP_PREVIEWS[app.id] || [];
+      if (!mocks.length) return "";
+      return `
+        <div class="detail-block">
+          <div class="detail-block-title">Preview</div>
+          <div class="shots-strip">
+            ${mocks.map((m) => `
+              <div class="shot-mockup">
+                ${m.svg}
+                <div class="shot-caption">${escapeHtml(m.caption)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
     }
 
-    render();
+    function buildDetailView(app) {
+      const live = app.live || {};
+      const hasApk = Boolean(live.apkUrl && live.apkUrl.trim());
+      const versionLabel = live.versionName ? `v${escapeHtml(live.versionName)}` : "v1.0";
+      const badgesHtml = (app.badges || [])
+        .map((b) => `<span class="badge">${escapeHtml(b)}</span>`)
+        .join("");
+
+      const downloadBtn = hasApk
+        ? `<a class="btn-primary" href="${escapeHtml(live.apkUrl)}" target="_blank" rel="noopener noreferrer">
+             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+             <span>Download APK (${versionLabel})</span>
+           </a>`
+        : `<button type="button" class="btn-primary pending" data-pending-app="${escapeHtml(app.name)}">
+             <span class="status-dot amber"></span>
+             <span>Release Pending</span>
+           </button>`;
+
+      const highlightsHtml = (app.highlights && app.highlights.length)
+        ? `<div class="detail-block">
+             <div class="detail-block-title">Highlights</div>
+             <ul class="bullet-list">${app.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+           </div>`
+        : "";
+
+      const changelogHtml = (live.changelog && live.changelog.length)
+        ? `<div class="detail-block">
+             <div class="detail-block-title">What's New in ${versionLabel}</div>
+             <ul class="bullet-list">${live.changelog.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+           </div>`
+        : "";
+
+      return `
+        <button type="button" class="back-btn" id="back-to-all">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Back</span>
+        </button>
+
+        <article class="app-card detail-card">
+          <div class="card-header">
+            ${renderIcon(app)}
+            <div class="card-head-text">
+              <div class="card-title-row">
+                <div class="title-left">
+                  <h2 class="app-name">${escapeHtml(app.name)}</h2>
+                  <span class="version-chip">${versionLabel}</span>
+                </div>
+              </div>
+              <p class="app-tagline">${escapeHtml(app.tagline)}</p>
+            </div>
+          </div>
+
+          <div class="meta-row">${badgesHtml}</div>
+
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">File Size</div>
+              <div class="spec-val">${escapeHtml(live.sizeMb || "APK")}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Updated</div>
+              <div class="spec-val">${escapeHtml(live.releasedAt || "—")}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Requirement</div>
+              <div class="spec-val">${escapeHtml(app.minAndroid || "Android 8.0+")}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Package</div>
+              <div class="spec-val" title="${escapeHtml(app.packageName || "")}">${escapeHtml(app.packageName || "—")}</div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            ${downloadBtn}
+            <button type="button" class="btn-secondary" data-copy-link="${escapeHtml(app.id)}" aria-label="Copy direct link for ${escapeHtml(app.name)}" title="Copy direct link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Share</span>
+            </button>
+          </div>
+
+          ${buildPreviewsHtml(app)}
+          ${highlightsHtml}
+          ${changelogHtml}
+        </article>
+      `;
+    }
+
+    function render() {
+      const studio = state.data.studio || FALLBACK_DATA.studio;
+      const studioName = studio.name || "Velt Studio";
+      document.getElementById("studio-name").textContent = studioName;
+      document.getElementById("studio-author").textContent = `Made by ${studio.author || "Aayush"}`;
+      document.getElementById("footer-copy").textContent = `${studioName} · Made by ${studio.author || "Aayush"}`;
+      if (studio.repo) {
+        document.getElementById("footer-repo").href = `https://github.com/${studio.repo}/releases`;
+      }
+
+      const root = document.getElementById("apps-root");
+      const appsMap = state.data.apps || {};
+      const allApps = Object.values(appsMap);
+
+      if (state.selectedAppId && appsMap[state.selectedAppId]) {
+        root.innerHTML = buildDetailView(appsMap[state.selectedAppId]);
+      } else {
+        root.innerHTML = `
+          <div class="apps-stack">${allApps.map((a) => buildCompactCard(a)).join("")}</div>
+        `;
+      }
+    }
+
+    function openApp(appId, pushHistory = true) {
+      if (!state.data.apps || !state.data.apps[appId]) return;
+      if (state.selectedAppId === null) {
+        state.savedScrollY = window.scrollY || window.pageYOffset || 0;
+      }
+      state.selectedAppId = appId;
+      if (pushHistory) {
+        try {
+          history.pushState({ app: appId }, "", `?app=${encodeURIComponent(appId)}`);
+        } catch (e) {}
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function goHome(pushHistory = true) {
+      if (state.selectedAppId === null) return;
+      state.selectedAppId = null;
+      if (pushHistory) {
+        try {
+          history.pushState({ app: null }, "", window.location.pathname);
+        } catch (e) {}
+      }
+      render();
+      const targetY = state.savedScrollY || 0;
+      requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: "instant" }));
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const appId = (e.state && e.state.app) || new URLSearchParams(window.location.search).get("app");
+      if (appId && state.data.apps && state.data.apps[appId]) {
+        openApp(appId, false);
+      } else {
+        goHome(false);
+      }
+    });
+
+    async function loadManifest() {
+      try {
+        const res = await fetch(`./apps.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.apps) {
+            state.data = json;
+          }
+        }
+      } catch (e) {
+        // Standalone preview fallback uses FALLBACK_DATA
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get("app") || "").trim().toLowerCase();
+      if (requested && state.data.apps && state.data.apps[requested]) {
+        state.selectedAppId = requested;
+      }
+
+      render();
+    }
+
+    document.getElementById("brand-home").addEventListener("click", () => goHome(true));
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("guide-toggle").addEventListener("click", () => {
+      const card = document.getElementById("install-guide");
+      const btn = document.getElementById("guide-toggle");
+      const isOpen = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.getElementById("apps-root").addEventListener("click", (e) => {
+      if (e.target.closest("#back-to-all")) {
+        goHome(true);
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-link]");
+      if (copyBtn) {
+        const id = copyBtn.getAttribute("data-copy-link");
+        const base = (state.data.studio && state.data.studio.baseUrl) || "https://tgbotmaster.github.io/Klima-Download/";
+        copyText(`${base}?app=${id}`, `Copied direct link for ${id}`);
+        return;
+      }
+
+      const pendingBtn = e.target.closest("[data-pending-app]");
+      if (pendingBtn) {
+        const name = pendingBtn.getAttribute("data-pending-app");
+        showToast(`${name} APK activates once you run Go Live`);
+        return;
+      }
+
+      const card = e.target.closest("[data-open-app]");
+      if (card) {
+        openApp(card.getAttribute("data-open-app"), true);
+      }
+    });
+
+    document.getElementById("apps-root").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest("[data-open-app]");
+      if (card) {
+        e.preventDefault();
+        openApp(card.getAttribute("data-open-app"), true);
+      }
+    });
+
+    initTheme();
+    loadManifest();
   </script>
 </body>
 </html>
