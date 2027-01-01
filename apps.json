@@ -13,7 +13,11 @@
       "packageName": "com.arkiv.app",
       "category": "Productivity",
       "tagline": "Offline OCR screenshot search, privacy redaction, and biometric vault.",
-      "badges": ["100% Offline", "No Ads", "Android 8+"],
+      "badges": [
+        "100% Offline",
+        "No Ads",
+        "Android 8+"
+      ],
       "minAndroid": "Android 8.0+",
       "buildType": "Universal APK",
       "iconKey": "arkiv",
@@ -37,7 +41,16 @@
           "Tightened Payments, OTP, Tickets, and Links auto-filters."
         ]
       },
-      "staging": null,
+      "staging": {
+        "versionName": "1.3.1",
+        "versionCode": 131,
+        "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/arkiv-v1.3.1/Arkiv-v1.3.1.apk",
+        "sizeMb": "56.9 MB",
+        "releasedAt": "2027-01-01",
+        "changelog": [
+          "feat(app): add in-app update checker and bump version to 1.3.1"
+        ]
+      },
       "previous": null
     },
     "klima": {
@@ -46,7 +59,11 @@
       "packageName": "com.klima.app",
       "category": "Weather",
       "tagline": "Precision weather, live AQI breakdown, and celestial sky instrument.",
-      "badges": ["No Ads", "No Trackers", "Android 8+"],
+      "badges": [
+        "No Ads",
+        "No Trackers",
+        "Android 8+"
+      ],
       "minAndroid": "Android 8.0+",
       "buildType": "Universal APK",
       "iconKey": "klima",
@@ -79,7 +96,11 @@
       "packageName": "com.wattmeter.app",
       "category": "Utilities",
       "tagline": "100% offline live charging wattage, battery health, and charger tester.",
-      "badges": ["100% Offline", "No Ads", "Android 8+"],
+      "badges": [
+        "100% Offline",
+        "No Ads",
+        "Android 8+"
+      ],
       "minAndroid": "Android 8.0+",
       "buildType": "Universal APK",
       "iconKey": "wattmeter",
