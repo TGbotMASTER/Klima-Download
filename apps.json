@@ -30,18 +30,6 @@
       ],
       "screenshots": [],
       "live": {
-        "versionName": "1.3.0",
-        "versionCode": 130,
-        "apkUrl": "",
-        "sizeMb": "56.7 MB",
-        "releasedAt": "2027-01-01",
-        "changelog": [
-          "Share any image directly into Arkiv with automatic duplicate detection.",
-          "Quick-Copy Bar for pinned screenshots and Capture Assistant silent alerts.",
-          "Tightened Payments, OTP, Tickets, and Links auto-filters."
-        ]
-      },
-      "staging": {
         "versionName": "1.3.1",
         "versionCode": 131,
         "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/arkiv-v1.3.1/Arkiv-v1.3.1.apk",
@@ -51,6 +39,7 @@
           "feat(app): add in-app update checker and bump version to 1.3.1"
         ]
       },
+      "staging": null,
       "previous": null
     },
     "klima": {
