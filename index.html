@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Velt Studio — Made by Aayush</title>
   <meta name="description" content="Velt Studio by Aayush — Arkiv, Klima, and Watt Meter for Android." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="icons/velt-studio.png" />
+  <link rel="apple-touch-icon" href="icons/velt-studio.png" />
   <style>
     :root {
       --bg: #000000;
@@ -109,13 +112,30 @@
       width: 42px;
       height: 42px;
       border-radius: 13px;
-      background: var(--surface-elevated);
+      background: #0B0B0F;
       border: 1px solid var(--border-strong);
       box-shadow: var(--specular);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .icon-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
     .brand-title {
@@ -710,10 +730,13 @@
     <header class="topbar">
       <button type="button" class="brand" id="brand-home" aria-label="Velt Studio Home">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 5l8 14 8-14" />
-            <path d="M9 5l3 5.5L15 5" />
-          </svg>
+          <img src="icons/velt-studio.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <span class="icon-fallback">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5l8 14 8-14" />
+              <path d="M9 5l3 5.5L15 5" />
+            </svg>
+          </span>
         </div>
         <div>
           <div class="brand-title" id="studio-name">Velt Studio</div>
@@ -948,6 +971,8 @@
 
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#F3F4F6" : "#000000");
       const icon = document.getElementById("theme-icon");
       if (theme === "light") {
         icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
@@ -996,11 +1021,14 @@
     }
 
     function renderIcon(app) {
-      if (app.iconUrl && app.iconUrl.trim()) {
-        return `<div class="app-icon"><img src="${escapeHtml(app.iconUrl)}" alt="${escapeHtml(app.name)} icon" /></div>`;
-      }
       const def = APP_ICONS[app.iconKey] || APP_ICONS.default;
       const dot = def.dot ? `<span class="icon-accent-dot ${def.dot}" aria-hidden="true"></span>` : "";
+      const imgSrc = (app.iconUrl && app.iconUrl.trim())
+        ? app.iconUrl.trim()
+        : (app.id ? `icons/${encodeURIComponent(app.id)}.png` : "");
+      if (imgSrc) {
+        return `<div class="app-icon"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(app.name)} icon" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="icon-fallback" aria-hidden="true">${def.svg}${dot}</span></div>`;
+      }
       return `<div class="app-icon" aria-hidden="true">${def.svg}${dot}</div>`;
     }
 
