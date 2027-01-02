@@ -772,7 +772,7 @@
 
     <footer class="footer">
       <span id="footer-copy">Velt Studio · Made by Aayush</span>
-      <a id="footer-repo" href="https://github.com/TGbotMASTER/Klima-Download/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+      <span>Direct Signed APKs</span>
     </footer>
   </div>
 
@@ -1195,9 +1195,7 @@
       document.getElementById("studio-name").textContent = studioName;
       document.getElementById("studio-author").textContent = `Made by ${studio.author || "Aayush"}`;
       document.getElementById("footer-copy").textContent = `${studioName} · Made by ${studio.author || "Aayush"}`;
-      if (studio.repo) {
-        document.getElementById("footer-repo").href = `https://github.com/${studio.repo}/releases`;
-      }
+
 
       const root = document.getElementById("apps-root");
       const appsMap = state.data.apps || {};
