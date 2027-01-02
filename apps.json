@@ -133,7 +133,19 @@
           "Classic 4x2 and 2x2 home screen widgets with zero internet permission."
         ]
       },
-      "staging": null,
+      "staging": {
+        "versionName": "1.1.0",
+        "versionCode": 110,
+        "apkUrl": "https://github.com/TGbotMASTER/Klima-Download/releases/download/wattmeter-v1.1.0/WattMeter-v1.1.0.apk",
+        "sizeMb": "13.6 MB",
+        "releasedAt": "2027-01-02",
+        "changelog": [
+          "New Monolith Hardware launcher icon for adaptive and circular screens.",
+          "Added read-only Velt Studio update checker with 1-hour silent auto-check and manual check in Guard.",
+          "Added More Apps by Velt Studio link in Guard settings.",
+          "Kept all battery telemetry, dual-cell math, device catalog, widgets, and history 100% offline."
+        ]
+      },
       "previous": null
     }
   }
